@@ -1,0 +1,10 @@
+{
+  "ticker": "GOOGL",
+  "start_date": "2021-01-01",
+  "end_date": "2025-01-01",
+  "train_size": 674,
+  "test_accuracy": 0.7564766839378239,
+  "timestamp": "2026-02-06T12:03:47.679904",
+  "feature_count": 34,
+  "model_type": "logistic_regression"
+}

@@ -1,0 +1,109 @@
+# Agent Configuration - IMPROVED VERSION
+# Based on professional quant feedback:
+# 1. Agent 1 predicts EXPECTED RETURN (not direction)
+# 2. No volatility features in Agent 1
+# 3. Agent 2 handles ALL risk assessment
+
+agent1_return_predictor:
+  enabled: true
+  type: "regression"  # Changed from classification to regression
+  
+  # Target definition - IMPROVED
+  target:
+    name: "forward_return"
+    method: "forward_return"  # Predict actual returns, not buckets
+    forward_periods: 5
+    scale_by_volatility: false  # We'll test both versions
+  
+  # Model options
+  models:
+    linear_regression:
+      enabled: false
+      params:
+        fit_intercept: true
+    
+    ridge_regression:
+      enabled: true  # Better for noisy data
+      params:
+        alpha: 1.0
+        solver: "auto"
+        random_state: 42
+    
+    random_forest:
+      enabled: false
+      params:
+        n_estimators: 100
+        max_depth: 10
+        random_state: 42
+    
+    gradient_boosting:
+      enabled: false
+      params:
+        n_estimators: 100
+        learning_rate: 0.1
+        max_depth: 3
+        random_state: 42
+
+agent2_confidence_risk:
+  enabled: true
+  
+  confidence:
+    method: "prediction_strength"  # For regression, use prediction stability
+    threshold: 0.02  # Minimum expected return to consider
+  
+  risk_scoring:
+    # NOW USES SEPARATE FEATURES (not from Agent 1)
+    vix_weight: 0.5
+    volatility_weight: 0.5
+    vix_normalization: 50
+    volatility_normalization: 5
+    high_risk_threshold: 0.7
+
+agent3_trading_decision:
+  enabled: true
+  
+  strategies:
+    aggressive:
+      enabled: true
+      buy_conditions:
+        expected_return_min: 0.5  # Minimum 0.5% expected return
+        confidence_min: 0.02  # Changed for regression
+      position_sizing:
+        method: "kelly_criterion"  # Use expected return for sizing
+        max_size: 1.0
+        min_size: 0.0
+      skip_high_risk: true
+      sell_conditions:
+        expected_return_max: -0.3  # Sell if expecting loss
+        confidence_min: 0.02
+    
+    conservative:
+      enabled: false
+      buy_conditions:
+        expected_return_min: 1.0
+        confidence_min: 0.05
+      position_sizing:
+        method: "fixed"
+        size: 0.5
+      skip_high_risk: true
+
+# Experimental agents
+experimental_agents:
+  agent4_portfolio_optimizer:
+    enabled: false
+    description: "Multi-stock portfolio optimization"
+  
+  agent5_regime_switcher:
+    enabled: false
+    description: "Switch strategies based on market regime"
+
+# Training configuration
+training:
+  test_size: 0.2
+  val_size: 0.1
+  random_state: 42
+  scaling_method: "StandardScaler"
+  
+  # Multi-stock training (IMPROVED)
+  use_multi_stock: false  # Enable for cross-stock learning
+  training_stocks: ["GOOGL", "AAPL", "MSFT"]  # Train on multiple

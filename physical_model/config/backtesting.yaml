@@ -1,0 +1,42 @@
+# Backtesting Configuration
+
+backtesting:
+  initial_capital: 10000
+  transaction_cost: 0.001  # 0.1%
+  holding_period_days: 1
+  
+  # Pass/Fail criteria for validation
+  validation_criteria:
+    method: "risk_adjusted"  # Options: simple_gap, risk_adjusted, absolute_return
+    
+    # Option C: Risk-adjusted criteria
+    bull_market_threshold: -35.0  # % gap allowed
+    bear_market_threshold: 5.0    # % gap required (downside protection)
+    pass_rate_required: 0.77      # 77% of tests must pass
+    
+    # Market regime classification
+    market_regimes:
+      bull_years: [2023, 2024]
+      bear_years: [2022]
+
+# Benchmark
+benchmark:
+  strategy: "buy_and_hold"
+  rebalancing: false
+
+# Performance metrics to track
+metrics:
+  - "total_return"
+  - "sharpe_ratio"
+  - "max_drawdown"
+  - "win_rate"
+  - "profit_factor"
+  - "trades_count"
+
+# Results output
+output:
+  save_trades: true
+  save_predictions: true
+  save_metrics: true
+  plot_results: true
+  results_dir: "results"

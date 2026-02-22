@@ -1,0 +1,43 @@
+# Stock Configuration
+# Easy to add new stocks for testing
+
+training_stock:
+  ticker: "GOOGL"
+  name: "Google/Alphabet"
+  sector: "Technology"
+  start_date: "2021-01-01"
+  end_date: "2025-01-01"
+
+validation_stocks:
+  tech_similar:
+    - ticker: "AAPL"
+      name: "Apple Inc."
+      sector: "Technology"
+    - ticker: "MSFT"
+      name: "Microsoft"
+      sector: "Technology"
+    - ticker: "NVDA"
+      name: "NVIDIA"
+      sector: "Technology"
+    - ticker: "TSLA"
+      name: "Tesla"
+      sector: "Technology"
+  
+  defensive_different:
+    - ticker: "JNJ"
+      name: "Johnson & Johnson"
+      sector: "Healthcare"
+    - ticker: "PG"
+      name: "Procter & Gamble"
+      sector: "Consumer Defensive"
+    - ticker: "KO"
+      name: "Coca-Cola"
+      sector: "Consumer Defensive"
+
+market_data:
+  vix_ticker: "^VIX"
+  
+validation_years:
+  - 2022  # Bear market
+  - 2023  # Bull market
+  - 2024  # Bull market

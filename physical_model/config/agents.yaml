@@ -1,0 +1,101 @@
+# Agent Configuration
+# Easy to add new agents or modify existing ones
+
+agent1_momentum_predictor:
+  enabled: true
+  type: "classification"
+  
+  # Target definition
+  target:
+    name: "momentum_class"
+    method: "price_momentum"
+    lookback_periods: 5
+    thresholds:
+      negative: -2.0  # % change
+      positive: 2.0   # % change
+  
+  # Model options (can experiment)
+  models:
+    logistic_regression:
+      enabled: true
+      params:
+        max_iter: 1000
+        solver: "lbfgs"
+        random_state: 42
+    
+    random_forest:
+      enabled: false
+      params:
+        n_estimators: 100
+        max_depth: 10
+        random_state: 42
+    
+    neural_network:
+      enabled: false
+      params:
+        hidden_layer_sizes: [64, 32]
+        max_iter: 500
+        random_state: 42
+
+agent2_confidence_risk:
+  enabled: true
+  
+  confidence:
+    method: "prediction_probability"
+    threshold: 0.60
+  
+  risk_scoring:
+    vix_weight: 0.5
+    volatility_weight: 0.5
+    vix_normalization: 50
+    volatility_normalization: 5
+    high_risk_threshold: 0.7
+
+agent3_trading_decision:
+  enabled: true
+  
+  strategies:
+    aggressive:
+      enabled: true
+      buy_conditions:
+        prediction_class: 2
+        confidence_min: 0.60
+      position_sizing:
+        method: "confidence_based"
+        min_size: 0.0
+        max_size: 1.0
+      skip_high_risk: true
+      sell_conditions:
+        prediction_class: 0
+        confidence_min: 0.70
+    
+    conservative:
+      enabled: false
+      buy_conditions:
+        prediction_class: 2
+        confidence_min: 0.70
+      position_sizing:
+        method: "fixed"
+        size: 0.5
+      skip_high_risk: true
+
+# Experimental agents (for future development)
+experimental_agents:
+  agent4_portfolio_optimizer:
+    enabled: false
+    description: "Multi-stock portfolio optimization"
+  
+  agent5_regime_switcher:
+    enabled: false
+    description: "Switch strategies based on market regime"
+  
+  agent6_sentiment_analyzer:
+    enabled: false
+    description: "Add news sentiment to decisions"
+
+# Training configuration
+training:
+  test_size: 0.2
+  val_size: 0.1
+  random_state: 42
+  scaling_method: "StandardScaler"

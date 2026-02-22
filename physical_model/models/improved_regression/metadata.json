@@ -1,0 +1,22 @@
+{
+  "model_name": "improved_regression",
+  "ticker": "GOOGL",
+  "start_date": "2021-01-01",
+  "end_date": "2025-12-31",
+  "train_size": 725,
+  "val_size": 241,
+  "test_size": 243,
+  "features_config": "config/features_improved.yaml",
+  "agents_config": "config/agents_improved.yaml",
+  "training_date": "2026-02-06 12:14:36",
+  "agent1_type": "return_predictor",
+  "agent1_r2": -1.5222985982568327,
+  "agent1_mae": 5.855105650949071,
+  "agent1_direction_accuracy": 0.42386831275720166,
+  "improvements": [
+    "Predicts expected returns (regression)",
+    "No volatility in signal features",
+    "Kelly criterion position sizing",
+    "Profit-optimized"
+  ]
+}

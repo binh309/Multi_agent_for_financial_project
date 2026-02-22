@@ -1,0 +1,21 @@
+# AI Trading System - Requirements
+
+# Core dependencies
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+joblib>=1.3.0
+
+# Data
+yfinance>=0.2.28
+
+# Configuration
+PyYAML>=6.0
+
+# Visualization (optional)
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Jupyter (for notebooks folder)
+jupyter>=1.0.0
+ipykernel>=6.25.0

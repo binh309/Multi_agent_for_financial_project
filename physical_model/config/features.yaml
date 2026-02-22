@@ -1,0 +1,87 @@
+# Feature Engineering Configuration
+# Easy to add/modify/remove features
+
+feature_sets:
+  lagged_features:
+    enabled: true
+    lags: [1, 2, 3, 4, 5]
+    columns: ["Close", "High", "Low", "Volume", "Return"]
+  
+  moving_averages:
+    enabled: true
+    windows:
+      - name: "MA_5"
+        period: 5
+        column: "Close"
+      - name: "MA_10"
+        period: 10
+        column: "Close"
+      - name: "MA_20"
+        period: 20
+        column: "Close"
+      - name: "Volume_MA20"
+        period: 20
+        column: "Volume"
+  
+  volatility_features:
+    enabled: true
+    windows:
+      - name: "Volatility_20"
+        period: 20
+        type: "std"
+        column: "Daily_Return"
+      - name: "Volatility_5"
+        period: 5
+        type: "std"
+        column: "Daily_Return"
+  
+  volume_features:
+    enabled: true
+    features:
+      - name: "Volume_Ratio"
+        formula: "Volume / Volume_MA20"
+  
+  price_features:
+    enabled: true
+    features:
+      - name: "Daily_Return"
+        formula: "(Close - Close.shift(1)) / Close.shift(1) * 100"
+      - name: "High_Low_Ratio"
+        formula: "(High - Low) / Close"
+  
+  market_fear:
+    enabled: true
+    features:
+      - name: "VIX"
+        source: "^VIX"
+        normalization: "divide_by_50"
+
+# Advanced features (can enable for experimentation)
+advanced_features:
+  technical_indicators:
+    enabled: false
+    features:
+      - name: "RSI"
+        period: 14
+      - name: "MACD"
+        fast: 12
+        slow: 26
+        signal: 9
+      - name: "BB_upper"
+        period: 20
+        std: 2
+  
+  regime_detection:
+    enabled: false
+    features:
+      - name: "Trend_Regime"
+        method: "ma_crossover"
+        short_period: 50
+        long_period: 200
+
+# Data filtering rules
+data_filters:
+  volume_ratio_min: 0.5
+  return_min: -8.0
+  return_max: 8.0
+  dropna: true
